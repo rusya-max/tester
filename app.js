@@ -111,9 +111,13 @@ document.getElementById('nextBtn').addEventListener('click', () => {
 });
 
 function finish() {
+  const correctCount = session.filter((question, i) => answers[i] === question.correct).length;
   const wrongQuestions = session
     .map((question, i) => ({ question, answer: answers[i], number: i + 1 }))
     .filter(item => item.answer !== item.question.correct);
+
+  document.getElementById('correctCount').textContent = correctCount;
+  document.getElementById('wrongCount').textContent = wrongQuestions.length;
 
   const review = document.getElementById('review');
   review.innerHTML = '';
