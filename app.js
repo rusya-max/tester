@@ -38,8 +38,10 @@ document.querySelectorAll('.mode').forEach(button => {
 });
 
 function start(count) {
-  // Включая режим «Все вопросы», каждый запуск получает новый случайный порядок.
-  session = shuffle(window.QUESTIONS).slice(0, count).map(shuffleQuestion);
+  // В режиме «50 вопросов» используем только первые 50 вопросов из файла,
+  // но каждый запуск перемешивает их в случайном порядке.
+  const questionPool = count === 50 ? window.QUESTIONS.slice(0, 50) : window.QUESTIONS;
+  session = shuffle(questionPool).slice(0, count).map(shuffleQuestion);
   index = 0;
   answers = new Array(session.length);
   show(quiz);
